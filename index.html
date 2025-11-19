@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Allan Portfolio</title>
+  <meta name="description" content="A modern portfolio for submitting assignments only by Allan." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --radius:14px;
+      --max:900px;
+      font-family: Inter, system-ui;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg),#071025 120%);color:#e6eef6}
+    .wrap{max-width:var(--max);margin:36px auto;padding:28px}
+
+    header{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263b}
+    .title{font-size:22px;font-weight:700}
+    .subtitle{color:var(--muted);font-size:14px;margin-top:4px}
+
+    .hero{margin-top:28px;background:rgba(255,255,255,0.03);padding:20px;border-radius:18px}
+    .intro{font-size:18px;line-height:1.45;color:#dfe9f2}
+
+    .assignment-section{margin-top:32px}
+    .section-title{font-size:20px;font-weight:700;margin-bottom:12px}
+
+    .card{background:rgba(255,255,255,0.03);padding:18px;border-radius:14px}
+
+    .assignment-list{display:flex;flex-direction:column;gap:12px}
+    .item{padding:14px;border:1px solid rgba(255,255,255,0.05);border-radius:12px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;gap:14px}
+    .item h4{margin:0;font-size:16px}
+    .tags{display:flex;gap:8px;margin-top:6px}
+    .tag{background:rgba(255,255,255,0.05);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    .controls{display:flex;gap:8px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04263b;border:none;padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted)}
+
+    footer{text-align:center;margin-top:40px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">A</div>
+      <div>
+        <div class="title">Allan Portfolio</div>
+        <div class="subtitle">Your submission-ready assignments</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        This portfolio contains **Assignments Only**. Replace placeholders with your real coursework, descriptions, and submission details.
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn" onclick="quickAdd()">+ Add Assignment</button>
+        <button class="btn ghost" onclick="exportHTML()">Export HTML</button>
+      </div>
+    </section>
+
+    <section class="assignment-section">
+      <div class="section-title">Assignments</div>
+      <div class="card">
+        <div class="assignment-list" id="assignmentList">
+          <div class="item">
+            <div class="left">
+              <h4>Assignment 1 — Click to Edit</h4>
+              <div class="tags"><span class="tag">Due: 2025-11-20</span><span class="tag">Status: Submitted</span></div>
+              <p style="margin-top:8px;color:var(--muted)" contenteditable="true">Write assignment description here...</p>
+            </div>
+            <div class="controls">
+              <button class="btn ghost" onclick="editItem(this)">Edit</button>
+              <button class="btn ghost" onclick="removeItem(this)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>&copy; Allan Portfolio — Replace with your name. Generated: <!--DATE--></footer>
+  </div>
+
+  <script>
+    document.querySelector('footer').innerHTML = '&copy; Allan Portfolio — Replace with your name. Generated: ' + new Date().toLocaleDateString();
+
+    function quickAdd(){
+      const container = document.getElementById('assignmentList');
+      const el = document.createElement('div');
+      el.className='item';
+      el.innerHTML = `
+        <div class="left">
+          <h4 contenteditable="true">New Assignment — Click to Edit</h4>
+          <div class="tags"><span class="tag">Due: --</span><span class="tag">Status: Draft</span></div>
+          <p contenteditable="true" style="margin-top:8px;color:var(--muted)">Add your description here.</p>
+        </div>
+        <div class="controls">
+          <button class="btn ghost" onclick="editItem(this)">Edit</button>
+          <button class="btn ghost" onclick="removeItem(this)">Remove</button>
+        </div>`;
+      container.appendChild(el);
+      el.querySelector('h4').focus();
+    }
+
+    function removeItem(btn){ btn.closest('.item').remove(); }
+
+    function editItem(btn){
+      const item = btn.closest('.item');
+      item.querySelector('h4').setAttribute('contenteditable','true');
+      item.querySelector('p').setAttribute('contenteditable','true');
+      item.querySelector('h4').focus();
+    }
+
+    function exportHTML(){
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'allan_portfolio.html'; a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
